@@ -11,7 +11,7 @@ export default function Filters() {
         >
           Search
         </Typography.Paragraph>
-        <Search placeholder='input search text' />
+        <Search placeholder='Input search text' />
       </Col>
       <Col sm={24}>
         <Typography.Paragraph
