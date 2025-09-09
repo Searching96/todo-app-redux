@@ -3,6 +3,12 @@ import { Col, Row, Input, Typography, Radio, Select, Tag } from 'antd';
 const { Search } = Input;
 
 export default function Filters() {
+  const [searchText, setSearchText] = useState('');
+
+  const handleSearchTextChange = (e) => {
+    setSearchText(e.target.value);
+  };
+
   return (
     <Row justify='center'>
       <Col span={24}>
