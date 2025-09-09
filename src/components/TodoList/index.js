@@ -49,7 +49,7 @@ export default function TodoList() {
               <Tag color='gray'>Low</Tag>
             </Select.Option>
           </Select>
-          <Button type='primary'>
+          <Button type='primary' onClick={handleAddButtonClick}>
             Add
           </Button>
         </Input.Group>
