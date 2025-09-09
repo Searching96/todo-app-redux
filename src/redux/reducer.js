@@ -16,7 +16,10 @@ const rootReducer = (state = initState, action) => {
 		case 'todoList/addTodo':
 			return {
 				...state,
-				todoList: [...state.todoList, action.payload]
+				todoList: [
+					...state.todoList, 
+					action.payload
+				]
 			}
 		default:
 			return state;
