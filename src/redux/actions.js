@@ -18,3 +18,10 @@ export const statusFilterChange = (status) => {
 		payload: status
 	}
 }
+
+export const prioritiesFilterChange = (priority) => {
+	return {
+		type: 'filter/prioritiesFilterChange',
+		payload: priority
+	}
+}
