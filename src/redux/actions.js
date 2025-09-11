@@ -25,3 +25,10 @@ export const prioritiesFilterChange = (priority) => {
 		payload: priority
 	}
 }
+
+export const toggleTodoStatus = (id) => {
+	return {
+		type: 'todoList/toggleTodoStatus',
+		payload: id
+	}
+}
