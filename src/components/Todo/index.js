@@ -17,7 +17,7 @@ export default function Todo({ id, name, priority, completed }) {
     setChecked(!checked);
     dispatch(toggleTodoStatus(id));
   };
-
+  
   return (
     <Row
       justify='space-between'
