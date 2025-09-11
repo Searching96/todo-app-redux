@@ -1,11 +1,10 @@
 import filterReducer from '../components/Filters/filterReducer'
 import todoListReducer from '../components/TodoList/todoListReducer';
+import { combineReducers } from 'redux';
 
-const rootReducer = (state = {}, action) => {
-	return {
-		filter: filterReducer(state.filter, action),
-		todoList: todoListReducer(state.todoList, action),
-	}
-}
+const rootReducer = combineReducers({
+	filter: filterReducer,
+	todoList: todoListReducer,
+});
 
 export default rootReducer;
