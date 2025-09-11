@@ -4,15 +4,15 @@ import { useDispatch, useSelector } from 'react-redux';
 import { addTodo } from '../../redux/actions';
 import { v4 } from 'uuid';
 import { useState } from 'react';
-import { todoListSelector } from '../../redux/selector';
+import { todoRemainingSelector } from '../../redux/selector';
 
 export default function TodoList() {
+  const dispatch = useDispatch();
+
   const [todoName, setTodoName] = useState('');
   const [priority, setPriority] = useState('Medium');
 
-  const todoList = useSelector(todoListSelector);
-
-  const dispatch = useDispatch();
+  const todoList = useSelector(todoRemainingSelector);
 
   const handleAddButtonClick = () => {
     dispatch(addTodo({

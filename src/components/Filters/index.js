@@ -1,12 +1,18 @@
 import { Col, Row, Input, Typography, Radio, Select, Tag } from 'antd';
+import { useDispatch } from 'react-redux';
+import { searchFilterChange } from '../../redux/actions';
+import { useState } from 'react';
 
 const { Search } = Input;
 
 export default function Filters() {
+  const dispatch = useDispatch();
+
   const [searchText, setSearchText] = useState('');
 
   const handleSearchTextChange = (e) => {
     setSearchText(e.target.value);
+    dispatch(searchFilterChange(e.target.value)); 
   };
 
   return (
@@ -17,7 +23,11 @@ export default function Filters() {
         >
           Search
         </Typography.Paragraph>
-        <Search placeholder='Input search text' />
+        <Search 
+          placeholder='Input search text' 
+          value={searchText}
+          onChange={handleSearchTextChange}
+        />
       </Col>
       <Col sm={24}>
         <Typography.Paragraph
