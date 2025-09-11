@@ -1,7 +1,8 @@
 import { Col, Row, Input, Typography, Radio, Select, Tag } from 'antd';
 import { useDispatch } from 'react-redux';
-import { searchFilterChange, statusFilterChange, prioritiesFilterChange } from '../../redux/actions';
+// import { searchFilterChange, statusFilterChange, prioritiesFilterChange } from '../../redux/actions';
 import { useState } from 'react';
+import filterSlice from './filterReducer';
 
 const { Search } = Input;
 
@@ -14,17 +15,17 @@ export default function Filters() {
 
   const handleSearchTextChange = (e) => {
     setSearchText(e.target.value);
-    dispatch(searchFilterChange(e.target.value)); 
+    dispatch(filterSlice.actions.searchFilterChange(e.target.value));
   };
 
   const handleFilterStatusChange = (e) => {
     setFilterStatus(e.target.value);
-    dispatch(statusFilterChange(e.target.value));
+    dispatch(filterSlice.actions.statusFilterChange(e.target.value));
   };
 
   const handleFilterPrioritiesChange = (value) => {
     setFilterPriorities(value);
-    dispatch(prioritiesFilterChange(value));
+    dispatch(filterSlice.actions.prioritiesFilterChange(value));
   };
 
   return (
